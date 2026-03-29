@@ -1,0 +1,49 @@
+1. Create a minimal package.json
+{
+"name": "cienna-maintenance-app",
+"version": "0.1.0",
+"type": "module",
+"scripts": {
+"start": "node server.js",
+"dev": "nodemon server.js"
+}
+}
+2. Create a tiny server (server.js)
+import express from 'express';
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use(express.json());
+
+app.get('/', (req, res) => {
+res.send('Cienna Maintenance App API');
+});
+
+// basic endpoints you’ll expand
+app.post('/archive', (req, res) => {
+// TODO: implement archiving logic
+res.json({ ok: true, action: 'archive-placeholder' });
+});
+
+app.post('/undo', (req, res) => {
+// TODO: implement undo logic
+res.json({ ok: true, action: 'undo-placeholder' });
+});
+
+app.listen(port, () => {
+console.log(Cienna Maintenance App listening on ${port});
+});
+
+3. .gitignore (basic)
+node_modules/
+dist/
+.env
+*.log
+4. Commit and push
+
+• git init
+• git add .
+• git commit -m "Initial scaffold for Cienna Maintenance App"
+• git remote add origin https://github.com/helenacienna/Cienna-Maintenance-App.git
+• git branch -M main
+• git push -u origin main
